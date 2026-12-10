@@ -98,7 +98,7 @@ export default function DatePicker({ value, onChange, placeholder = 'Select date
                   value && isSameDay(new Date(value), day)
                     ? 'gradient-brand-bg text-white'
                     : isToday(day)
-                      ? 'bg-teal-50 dark:bg-teal-900/30 text-teal-600'
+                      ? 'bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-300'
                       : 'hover:bg-surface-100 dark:hover:bg-surface-700 text-surface-700 dark:text-surface-300'
                 )}
               >

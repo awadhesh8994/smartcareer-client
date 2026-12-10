@@ -6,7 +6,9 @@ import api from '@services/axiosInstance'
 export const useThemeStore = create(
   persist(
     (set) => ({
-      isDark: true,
+      isDark: typeof window !== 'undefined' && window.matchMedia
+        ? window.matchMedia('(prefers-color-scheme: dark)').matches
+        : true,
       toggleTheme: () => set((s) => ({ isDark: !s.isDark })),
       setDark: (val) => set({ isDark: val }),
     }),

@@ -195,7 +195,7 @@ export default function Register() {
                   : 'border-surface-200 dark:border-surface-700 hover:border-navy-300'
               )}
             >
-              <GraduationCap size={22} className={selectedRole === 'student' ? 'text-navy-600' : 'text-surface-400'} />
+              <GraduationCap size={22} className={selectedRole === 'student' ? 'text-navy-600 dark:text-navy-300' : 'text-surface-400'} />
               <div>
                 <p className={clsx('text-sm font-600', selectedRole === 'student' ? 'text-navy-600 dark:text-navy-300' : 'text-surface-600 dark:text-surface-400')}>
                   Student / Professional
@@ -213,7 +213,7 @@ export default function Register() {
                   : 'border-surface-200 dark:border-surface-700 hover:border-teal-300'
               )}
             >
-              <Building2 size={22} className={selectedRole === 'recruiter' ? 'text-teal-600' : 'text-surface-400'} />
+              <Building2 size={22} className={selectedRole === 'recruiter' ? 'text-teal-600 dark:text-teal-300' : 'text-surface-400'} />
               <div>
                 <p className={clsx('text-sm font-600', selectedRole === 'recruiter' ? 'text-teal-700 dark:text-teal-300' : 'text-surface-600 dark:text-surface-400')}>
                   Recruiter
@@ -341,7 +341,7 @@ export default function Register() {
                 {agreed && <CheckCircle2 size={12} className="text-white" />}
               </div>
               <span className="text-sm text-surface-600 dark:text-surface-400">
-                I agree to the <a href="#" className="text-navy-600 hover:underline">Terms of Service</a> and <a href="#" className="text-navy-600 hover:underline">Privacy Policy</a>
+                I agree to the <Link to="/terms" target="_blank" className="text-navy-600 dark:text-navy-300 hover:underline">Terms of Service</Link> and <Link to="/privacy" target="_blank" className="text-navy-600 dark:text-navy-300 hover:underline">Privacy Policy</Link>
               </span>
             </label>
             {errors.agreed && <p className="text-xs text-red-500">{errors.agreed}</p>}

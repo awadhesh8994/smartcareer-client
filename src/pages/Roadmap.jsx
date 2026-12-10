@@ -150,7 +150,7 @@ export default function Roadmap() {
       <div className="card p-5">
         <div className="flex justify-between mb-2">
           <span className="text-sm font-medium text-surface-700 dark:text-surface-300">Overall progress</span>
-          <span className="text-sm font-700 text-teal-600">{roadmap.overallProgress}%</span>
+          <span className="text-sm font-700 text-teal-600 dark:text-teal-300">{roadmap.overallProgress}%</span>
         </div>
         <div className="progress-bar h-3"><div className="progress-fill h-3" style={{ width: `${roadmap.overallProgress}%` }} /></div>
         {roadmap.summary && <p className="text-xs text-surface-500 mt-3 leading-relaxed">{roadmap.summary}</p>}
@@ -217,7 +217,7 @@ export default function Roadmap() {
                       className="flex items-center gap-3 p-3 rounded-lg hover:bg-white dark:hover:bg-surface-800 transition-colors group"
                     >
                       <div className={clsx('w-7 h-7 rounded-md flex items-center justify-center text-xs shrink-0',
-                        r.isFree ? 'bg-teal-50 dark:bg-teal-900/30 text-teal-600' : 'bg-amber-50 dark:bg-amber-900/20 text-amber-600'
+                        r.isFree ? 'bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-300' : 'bg-amber-50 dark:bg-amber-900/20 text-amber-600'
                       )}>
                         {r.type === 'video' ? '▶' : r.type === 'course' ? '📚' : r.type === 'article' ? '📄' : '🔧'}
                       </div>

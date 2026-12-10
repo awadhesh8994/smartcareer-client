@@ -102,7 +102,7 @@ export default function Assessment() {
 
       {/* AI generation notice */}
       <div className="flex items-center gap-2 px-4 py-2.5 bg-violet-50 dark:bg-violet-900/20 border border-violet-200 dark:border-violet-700/50 rounded-xl w-fit">
-        <Sparkles size={14} className="text-violet-600" />
+        <Sparkles size={14} className="text-violet-600 dark:text-violet-300" />
         <p className="text-xs text-violet-700 dark:text-violet-300">
           Don't see your domain? Select any topic — our AI will generate questions on the fly for you.
         </p>
@@ -182,7 +182,7 @@ export default function Assessment() {
       <div className="max-w-2xl mx-auto space-y-5 animate-fade-in">
         {aiGenerated && (
           <div className="flex items-center gap-2 px-3 py-2 bg-violet-50 dark:bg-violet-900/20 border border-violet-200 dark:border-violet-700/50 rounded-lg w-fit">
-            <Sparkles size={12} className="text-violet-600" />
+            <Sparkles size={12} className="text-violet-600 dark:text-violet-300" />
             <span className="text-xs text-violet-700 dark:text-violet-300">AI-generated questions for {domain}</span>
           </div>
         )}
@@ -233,7 +233,7 @@ export default function Assessment() {
 
   // ── Result ─────────────────────────────────────────────────────
   if (phase === 'result' && result) {
-    const color = result.score >= 75 ? 'text-teal-600' : result.score >= 45 ? 'text-amber-500' : 'text-red-500'
+    const color = result.score >= 75 ? 'text-teal-600 dark:text-teal-300' : result.score >= 45 ? 'text-amber-500' : 'text-red-500'
     return (
       <div className="max-w-2xl mx-auto space-y-5 animate-fade-in">
         <div className="card p-8 text-center">

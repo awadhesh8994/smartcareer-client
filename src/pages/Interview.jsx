@@ -1383,16 +1383,16 @@ export default function Interview() {
               <span className={clsx('badge text-xs', currentQuestion.category === 'HR' ? 'badge-primary' : currentQuestion.category === 'Technical' ? 'badge-accent' : 'badge-violet')}>
                 {currentQuestion.category}
               </span>
-              <span className="rounded-full border border-slate-700 bg-[#0b1220] px-3 py-1 text-xs font-semibold text-slate-300">
+              <span className="rounded-full border border-slate-700 bg-[#0B1120] px-3 py-1 text-xs font-semibold text-slate-300">
                 {interview.type} round
               </span>
-              <span className="rounded-full border border-slate-700 bg-[#0b1220] px-3 py-1 text-xs font-semibold text-slate-300">
+              <span className="rounded-full border border-slate-700 bg-[#0B1120] px-3 py-1 text-xs font-semibold text-slate-300">
                 {interview.role}
               </span>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <div className="rounded-full border border-slate-700 bg-[#0b1220] px-3 py-2 text-sm font-semibold text-slate-200">
+              <div className="rounded-full border border-slate-700 bg-[#0B1120] px-3 py-2 text-sm font-semibold text-slate-200">
                 {formatDuration(elapsedSeconds)}
               </div>
               <button
@@ -1418,7 +1418,7 @@ export default function Interview() {
 
           <div className="px-6 py-8 sm:px-8 sm:py-9">
             {showSessionSetup && (
-              <section className="mb-6 rounded-[28px] border border-slate-700 bg-[#111b2e] p-5">
+              <section className="mb-6 rounded-[28px] border border-slate-700 bg-[#141D31] p-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Interview setup</div>
@@ -1481,7 +1481,7 @@ export default function Interview() {
                           'rounded-xl border px-4 py-3 text-sm font-semibold transition-all',
                           type === item
                             ? 'border-navy-300 bg-navy-50 text-navy-700 dark:border-navy-700/50 dark:bg-navy-900/30 dark:text-navy-200'
-                            : 'border-slate-700 bg-[#0b1220] text-slate-300 hover:border-slate-600'
+                            : 'border-slate-700 bg-[#0B1120] text-slate-300 hover:border-slate-600'
                         )}
                       >
                         {item}
@@ -1527,7 +1527,7 @@ export default function Interview() {
             <div className="mt-7 rounded-[30px] border border-slate-700 bg-[#0f172a]">
               <div className="border-b border-slate-700 px-4 py-4 sm:px-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="relative grid w-full max-w-[320px] grid-cols-2 gap-1 rounded-2xl bg-[#0b1220] p-1">
+                  <div className="relative grid w-full max-w-[320px] grid-cols-2 gap-1 rounded-2xl bg-[#0B1120] p-1">
                     <span
                       className="absolute bottom-1 top-1 rounded-xl border border-slate-600 bg-slate-800 shadow-sm transition-all duration-300"
                       style={{ left: workspaceIndicatorOffset, width: 'calc(50% - 0.25rem)' }}
@@ -1572,7 +1572,7 @@ export default function Interview() {
                 >
                   <div className="w-1/2 shrink-0 p-5 sm:p-6">
                     <div className="grid gap-5 lg:grid-cols-[320px_1fr]">
-                      <div className="rounded-[28px] border border-slate-700 bg-[#111b2e] p-5">
+                      <div className="rounded-[28px] border border-slate-700 bg-[#141D31] p-5">
                         <VoiceOrbButton
                           canRecord={isRecognitionSupported}
                           isListening={isListening}
@@ -1618,7 +1618,7 @@ export default function Interview() {
                         )}
                       </div>
 
-                      <div className="rounded-[28px] border border-slate-700 bg-[#111b2e] p-5">
+                      <div className="rounded-[28px] border border-slate-700 bg-[#141D31] p-5">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <div className="flex items-center gap-2 text-sm font-semibold text-white">
                             <AudioLines size={15} className="text-teal-500" />
@@ -1629,7 +1629,7 @@ export default function Interview() {
                           </div>
                         </div>
 
-                        <div className="mt-4 rounded-2xl border border-slate-700 bg-[#0b1324] p-4">
+                        <div className="mt-4 rounded-2xl border border-slate-700 bg-[#0B1120] p-4">
                           <div className="min-h-[260px] whitespace-pre-wrap text-base leading-7 text-slate-200">
                             {activeTranscript || (isSpeaking
                               ? 'The question is being read aloud. Recording will begin automatically right after.'
@@ -1661,7 +1661,7 @@ export default function Interview() {
                   <div className="w-1/2 shrink-0 p-5 sm:p-6">
                     <div
                       className="rounded-[28px] border border-slate-700 p-5 text-slate-100"
-                      style={{ backgroundColor: '#111b2e', borderColor: '#334155' }}
+                      style={{ backgroundColor: '#141D31', borderColor: '#334155' }}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
@@ -1675,7 +1675,7 @@ export default function Interview() {
                         </div>
                         <span
                           className="rounded-full px-3 py-1 text-xs font-semibold text-slate-300"
-                          style={{ backgroundColor: '#0b1324', border: '1px solid #334155' }}
+                          style={{ backgroundColor: '#0B1120', border: '1px solid #334155' }}
                         >
                           {isListening ? 'Read-only while recording' : 'Editable'}
                         </span>
@@ -1683,7 +1683,7 @@ export default function Interview() {
 
                       <div
                         className="mt-5 rounded-2xl p-4"
-                        style={{ backgroundColor: '#0b1324', border: '1px solid #334155' }}
+                        style={{ backgroundColor: '#0B1120', border: '1px solid #334155' }}
                       >
                         <textarea
                           value={isListening ? draftPreview : answer}
@@ -1752,11 +1752,11 @@ export default function Interview() {
             <button
               type="button"
               onClick={() => setFeedbackPanelOpen((value) => !value)}
-              className="sticky top-24 flex items-center gap-2 rounded-full border border-slate-700 bg-[#111b2e] px-4 py-3 text-sm font-semibold text-slate-100 shadow-[0_16px_40px_rgba(2,6,23,0.35)]"
+              className="sticky top-24 flex items-center gap-2 rounded-full border border-slate-700 bg-[#141D31] px-4 py-3 text-sm font-semibold text-slate-100 shadow-[0_16px_40px_rgba(2,6,23,0.35)]"
             >
               <WandSparkles size={16} className="text-teal-400" />
               <span>{feedbackPanelOpen ? 'Hide feedback' : 'Feedback'}</span>
-              <span className="rounded-full bg-[#0b1324] px-2 py-0.5 text-[11px] text-slate-300">
+              <span className="rounded-full bg-[#0B1120] px-2 py-0.5 text-[11px] text-slate-300">
                 {readyFeedbackCount}/{questions.length}
               </span>
             </button>
@@ -1766,18 +1766,18 @@ export default function Interview() {
         <button
           type="button"
           onClick={() => setFeedbackPanelOpen((value) => !value)}
-          className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full border border-slate-700 bg-[#111b2e]/95 px-4 py-3 text-sm font-semibold text-slate-100 shadow-[0_16px_40px_rgba(2,6,23,0.45)] backdrop-blur xl:hidden"
+          className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full border border-slate-700 bg-[#141D31]/95 px-4 py-3 text-sm font-semibold text-slate-100 shadow-[0_16px_40px_rgba(2,6,23,0.45)] backdrop-blur xl:hidden"
         >
           <WandSparkles size={16} className="text-teal-400" />
           <span>{feedbackPanelOpen ? 'Hide feedback' : 'Feedback'}</span>
-          <span className="rounded-full bg-[#0b1324] px-2 py-0.5 text-[11px] text-slate-300">
+          <span className="rounded-full bg-[#0B1120] px-2 py-0.5 text-[11px] text-slate-300">
             {readyFeedbackCount}/{questions.length}
           </span>
         </button>
 
         <aside
           className={clsx(
-            'fixed z-40 overflow-hidden rounded-[28px] border border-slate-700 bg-[#111b2e]/98 shadow-[0_24px_80px_rgba(2,6,23,0.5)] backdrop-blur transition-all duration-300 ease-out',
+            'fixed z-40 overflow-hidden rounded-[28px] border border-slate-700 bg-[#141D31]/98 shadow-[0_24px_80px_rgba(2,6,23,0.5)] backdrop-blur transition-all duration-300 ease-out',
             'bottom-4 right-4 top-auto h-[70vh] w-[calc(100vw-2rem)] max-w-[380px] sm:right-6 sm:w-[360px]',
             'md:bottom-6 md:top-24 md:h-[calc(100vh-8rem)]',
             feedbackPanelOpen ? 'translate-x-0 opacity-100' : 'translate-x-[calc(100%+2rem)] opacity-0 pointer-events-none'
@@ -1791,7 +1791,7 @@ export default function Interview() {
             <button
               type="button"
               onClick={() => setFeedbackPanelOpen(false)}
-              className="rounded-full border border-slate-700 bg-[#0b1324] px-3 py-1.5 text-xs font-semibold text-slate-300"
+              className="rounded-full border border-slate-700 bg-[#0B1120] px-3 py-1.5 text-xs font-semibold text-slate-300"
             >
               Close
             </button>
@@ -1809,7 +1809,7 @@ export default function Interview() {
                     key={`${index}-${questionItem.question}`}
                     className={clsx(
                       'rounded-2xl border p-3',
-                      isCurrent ? 'border-navy-500 bg-[#0f1a2c]' : 'border-slate-700 bg-[#0b1324]'
+                      isCurrent ? 'border-navy-500 bg-[#0f1a2c]' : 'border-slate-700 bg-[#0B1120]'
                     )}
                   >
                     <div className="mb-2 flex items-center justify-between gap-2">
@@ -1837,22 +1837,22 @@ export default function Interview() {
                     </p>
 
                     {status === 'loading' && (
-                      <div className="mt-3 rounded-xl border border-slate-700 bg-[#101b30] px-3 py-2 text-xs text-amber-300">
+                      <div className="mt-3 rounded-xl border border-slate-700 bg-[#141D31] px-3 py-2 text-xs text-amber-300">
                         Generating feedback...
                       </div>
                     )}
 
                     {status === 'ready' && (
                       <div className="mt-3 space-y-2">
-                        <div className="rounded-xl border border-slate-700 bg-[#101b30] px-3 py-2">
+                        <div className="rounded-xl border border-slate-700 bg-[#141D31] px-3 py-2">
                           <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">Clarity</div>
                           <div className="mt-1 text-xs leading-5 text-slate-200">{feedbackItem.clarity}</div>
                         </div>
-                        <div className="rounded-xl border border-slate-700 bg-[#101b30] px-3 py-2">
+                        <div className="rounded-xl border border-slate-700 bg-[#141D31] px-3 py-2">
                           <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">Confidence</div>
                           <div className="mt-1 text-xs leading-5 text-slate-200">{feedbackItem.confidence}</div>
                         </div>
-                        <div className="rounded-xl border border-slate-700 bg-[#101b30] px-3 py-2">
+                        <div className="rounded-xl border border-slate-700 bg-[#141D31] px-3 py-2">
                           <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">Suggestions</div>
                           <ul className="mt-1 space-y-1">
                             {(feedbackItem.suggestions || []).slice(0, 3).map((tip, tipIndex) => (

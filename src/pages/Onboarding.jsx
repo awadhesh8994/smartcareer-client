@@ -160,7 +160,7 @@ export default function Onboarding() {
                       <p className={clsx('font-600 text-sm', data.userType === id ? 'text-navy-600 dark:text-navy-300' : 'text-surface-800 dark:text-surface-200')}>{id}</p>
                       <p className="text-xs text-surface-400 mt-0.5">{desc}</p>
                     </div>
-                    {data.userType === id && <CheckCircle2 size={16} className="text-navy-600 ml-auto shrink-0 mt-0.5" />}
+                    {data.userType === id && <CheckCircle2 size={16} className="text-navy-600 ml-auto shrink-0 mt-0.5 dark:text-navy-300" />}
                   </button>
                 ))}
               </div>
@@ -213,7 +213,7 @@ export default function Onboarding() {
                       <p className={clsx('font-600 text-sm', data.goal === id ? 'text-teal-700 dark:text-teal-300' : 'text-surface-800 dark:text-surface-200')}>{id}</p>
                       <p className="text-xs text-surface-400 mt-0.5">{desc}</p>
                     </div>
-                    {data.goal === id && <CheckCircle2 size={16} className="text-teal-600 ml-auto shrink-0 mt-0.5" />}
+                    {data.goal === id && <CheckCircle2 size={16} className="text-teal-600 ml-auto shrink-0 mt-0.5 dark:text-teal-300" />}
                   </button>
                 ))}
               </div>

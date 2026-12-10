@@ -78,7 +78,7 @@ export default function ResetPassword() {
           {!done ? (
             <>
               <div className="w-12 h-12 rounded-xl bg-navy-50 dark:bg-navy-900/30 flex items-center justify-center mb-5">
-                <Lock size={22} className="text-navy-600" />
+                <Lock size={22} className="text-navy-600 dark:text-navy-300" />
               </div>
 
               <h1 className="font-display text-2xl font-800 text-surface-900 dark:text-white mb-2">

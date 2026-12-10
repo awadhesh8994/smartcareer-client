@@ -106,7 +106,7 @@ export default function Learning() {
                   <div key={g.day} className={`p-3 rounded-xl border text-sm ${g.completed?'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800':'bg-surface-50 dark:bg-surface-800 border-surface-200 dark:border-surface-700'}`}>
                     <div className="flex items-center justify-between mb-1">
                       <span className="font-medium text-surface-700 dark:text-surface-300">Day {g.day}</span>
-                      {!g.completed && <button onClick={() => markDay(sp._id, g.day)} className="text-xs text-navy-600 hover:underline flex items-center gap-1"><CheckCircle2 size={12}/> Done</button>}
+                      {!g.completed && <button onClick={() => markDay(sp._id, g.day)} className="text-xs text-navy-600 hover:underline flex items-center gap-1 dark:text-navy-300"><CheckCircle2 size={12}/> Done</button>}
                       {g.completed && <CheckCircle2 size={14} className="text-green-500"/>}
                     </div>
                     <ul className="text-xs text-surface-500 space-y-0.5">
@@ -125,10 +125,10 @@ export default function Learning() {
           {plan?.bookmarks?.length === 0 && <div className="card p-10 text-center"><Bookmark size={36} className="text-surface-300 mx-auto mb-3"/><p className="text-surface-400 text-sm">No bookmarks yet. Save useful resources here.</p></div>}
           {plan?.bookmarks?.map(b => (
             <div key={b._id} className="card p-4 flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-navy-50 dark:bg-navy-900/30 flex items-center justify-center shrink-0"><Bookmark size={15} className="text-navy-600"/></div>
+              <div className="w-8 h-8 rounded-lg bg-navy-50 dark:bg-navy-900/30 flex items-center justify-center shrink-0"><Bookmark size={15} className="text-navy-600 dark:text-navy-300"/></div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-surface-900 dark:text-white truncate">{b.title}</p>
-                <a href={b.url} target="_blank" rel="noopener noreferrer" className="text-xs text-navy-600 hover:underline flex items-center gap-1 truncate"><ExternalLink size={10}/>{b.url}</a>
+                <a href={b.url} target="_blank" rel="noopener noreferrer" className="text-xs text-navy-600 hover:underline flex items-center gap-1 truncate dark:text-navy-300"><ExternalLink size={10}/>{b.url}</a>
               </div>
               <button onClick={() => removeBookmark(b._id)} className="text-surface-300 hover:text-red-500 shrink-0"><X size={16}/></button>
             </div>

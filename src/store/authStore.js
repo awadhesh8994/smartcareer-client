@@ -43,6 +43,7 @@ export const useAuthStore = create(
 
       logout: () => {
         set({ user: null, token: null, isAuthenticated: false })
+        try { localStorage.removeItem('career-auth') } catch {}
       },
 
       updateUser: (updates) => {
@@ -53,8 +54,10 @@ export const useAuthStore = create(
         try {
           const { data } = await api.get('/auth/me')
           set({ user: data.data })
-        } catch {
-          get().logout()
+        } catch (err) {
+          // Only a genuine 401 means the session is invalid (axios interceptor already signals that).
+          // Network hiccups / server restarts must not sign the user out.
+          if (err.response?.status === 401) get().logout()
         }
       },
     }),

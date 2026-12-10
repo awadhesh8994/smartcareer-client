@@ -35,7 +35,7 @@ export default function ForgotPassword() {
           {!sent ? (
             <>
               <div className="w-12 h-12 rounded-xl bg-navy-50 dark:bg-navy-900/30 flex items-center justify-center mb-5">
-                <Mail size={22} className="text-navy-600" />
+                <Mail size={22} className="text-navy-600 dark:text-navy-300" />
               </div>
               <h1 className="font-display text-2xl font-800 text-surface-900 dark:text-white mb-2">Forgot password?</h1>
               <p className="text-surface-500 text-sm mb-6 leading-relaxed">
@@ -61,7 +61,7 @@ export default function ForgotPassword() {
               <p className="text-surface-500 text-sm leading-relaxed mb-6">
                 We sent a password reset link to <span className="font-medium text-surface-700 dark:text-surface-300">{email}</span>. Link expires in 10 minutes.
               </p>
-              <button onClick={() => setSent(false)} className="text-navy-600 text-sm hover:underline">
+              <button onClick={() => setSent(false)} className="text-navy-600 text-sm hover:underline dark:text-navy-300">
                 Try a different email
               </button>
             </div>

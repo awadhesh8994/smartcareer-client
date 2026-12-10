@@ -15,10 +15,22 @@ export default defineConfig({
       '@hooks': path.resolve(__dirname, './src/hooks'),
     },
   },
+  build: {
+    chunkSizeWarningLimit: 700,
+    rollupOptions: {
+      output: {
+        // Stable, long-cacheable vendor chunks (app code is already split per route via React.lazy)
+        manualChunks: {
+          react:  ['react', 'react-dom', 'react-router-dom'],
+          charts: ['recharts'],
+        },
+      },
+    },
+  },
   server: {
     port: 5173,
     proxy: {
-      '/api': {
+      '^/api/': {
         target: 'http://localhost:5000',
         changeOrigin: true,
       },

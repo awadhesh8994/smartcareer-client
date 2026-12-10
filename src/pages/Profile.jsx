@@ -245,7 +245,7 @@ export default function Profile() {
         <div className="flex-1">
           <div className="flex justify-between mb-1">
             <span className="text-sm font-medium text-surface-700 dark:text-surface-300">Profile completion</span>
-            <span className="text-sm font-700 text-navy-600">{score}%</span>
+            <span className="text-sm font-700 text-navy-600 dark:text-navy-300">{score}%</span>
           </div>
           <div className="progress-bar"><div className="progress-fill" style={{ width: `${score}%` }} /></div>
         </div>

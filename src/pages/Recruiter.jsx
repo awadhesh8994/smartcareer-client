@@ -6,9 +6,9 @@ import toast from 'react-hot-toast'
 import clsx from 'clsx'
 
 const STATUS_COLORS = {
-  saved:'bg-surface-100 text-surface-600',applied:'bg-navy-50 text-navy-600',
-  shortlisted:'bg-teal-50 text-teal-700',interview:'bg-violet-50 text-violet-600',
-  rejected:'bg-red-50 text-red-600',offered:'bg-amber-50 text-amber-700'
+  saved:'bg-surface-100 dark:bg-surface-700 text-surface-600 dark:text-surface-300',applied:'bg-navy-50 dark:bg-navy-900/30 text-navy-600 dark:text-navy-300',
+  shortlisted:'bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300',interview:'bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-300',
+  rejected:'bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-300',offered:'bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300'
 }
 
 export default function Recruiter() {
@@ -226,12 +226,12 @@ export default function Recruiter() {
                       <p className="font-medium text-sm text-surface-800 dark:text-surface-200">{candidate?.name}</p>
                       <p className="text-xs text-surface-500">{candidate?.email} · {candidate?.experienceLevel}</p>
                       <div className="flex flex-wrap gap-1 mt-1">
-                        {candidate?.skills?.slice(0, 3).map(s => <span key={s.name} className="text-2xs px-1.5 py-0.5 bg-navy-50 dark:bg-navy-900/30 text-navy-600 rounded">{s.name}</span>)}
+                        {candidate?.skills?.slice(0, 3).map(s => <span key={s.name} className="text-2xs px-1.5 py-0.5 bg-navy-50 dark:bg-navy-900/30 text-navy-600 rounded dark:text-navy-300">{s.name}</span>)}
                       </div>
                     </div>
                     {fitScore !== undefined && (
                       <div className="text-center shrink-0">
-                        <div className={clsx('font-display text-lg font-800', fitScore >= 75 ? 'text-teal-600' : fitScore >= 50 ? 'text-amber-500' : 'text-surface-400')}>{fitScore}%</div>
+                        <div className={clsx('font-display text-lg font-800', fitScore >= 75 ? 'text-teal-600 dark:text-teal-300' : fitScore >= 50 ? 'text-amber-500' : 'text-surface-400')}>{fitScore}%</div>
                         <div className="text-2xs text-surface-400">fit</div>
                       </div>
                     )}

@@ -93,9 +93,9 @@ export default function Dashboard() {
 
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Career score"     value={loading ? '—' : `${stats?.profileScore || 0}%`}        sub="Profile strength"       icon={Target}    color="bg-navy-50 dark:bg-navy-900/30 text-navy-600"    borderColor="border-l-navy-600" />
-        <StatCard label="Roadmap"          value={loading ? '—' : `${stats?.roadmapProgress || 0}%`}      sub={stats?.targetRole || 'Set a target role'} icon={Map} color="bg-teal-50 dark:bg-teal-900/30 text-teal-600" borderColor="border-l-teal-600" />
-        <StatCard label="Assessments"      value={loading ? '—' : stats?.totalAssessments || 0}            sub="domains tested"        icon={Brain}     color="bg-violet-50 dark:bg-violet-900/30 text-violet-600" borderColor="border-l-violet-600" />
+        <StatCard label="Career score"     value={loading ? '—' : `${stats?.profileScore || 0}%`}        sub="Profile strength"       icon={Target}    color="bg-navy-50 dark:bg-navy-900/30 text-navy-600 dark:text-navy-300"    borderColor="border-l-navy-600" />
+        <StatCard label="Roadmap"          value={loading ? '—' : `${stats?.roadmapProgress || 0}%`}      sub={stats?.targetRole || 'Set a target role'} icon={Map} color="bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-300" borderColor="border-l-teal-600" />
+        <StatCard label="Assessments"      value={loading ? '—' : stats?.totalAssessments || 0}            sub="domains tested"        icon={Brain}     color="bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-300" borderColor="border-l-violet-600" />
         <StatCard label="Day streak"       value={loading ? '—' : `🔥 ${stats?.streak?.current || 0}`}    sub={`Best: ${stats?.streak?.longest || 0}d`} icon={Flame} color="bg-amber-50 dark:bg-amber-900/20 text-amber-600" borderColor="border-l-amber-500" />
       </div>
 
@@ -112,14 +112,14 @@ export default function Dashboard() {
               <RadarChart data={skillData}>
                 <PolarGrid stroke="currentColor" className="text-surface-200 dark:text-surface-700" />
                 <PolarAngleAxis dataKey="subject" tick={{ fontSize: 10, fill: 'currentColor' }} className="text-surface-500" />
-                <Radar name="Skills" dataKey="score" stroke="#0F4C81" fill="#0F4C81" fillOpacity={0.25} strokeWidth={2} />
+                <Radar name="Skills" dataKey="score" stroke="#3C71E6" fill="#3C71E6" fillOpacity={0.25} strokeWidth={2} />
               </RadarChart>
             </ResponsiveContainer>
           ) : (
             <div className="flex flex-col items-center justify-center h-48 text-center">
               <Brain size={28} className="text-surface-300 mb-2" />
               <p className="text-xs text-surface-400">Add skills to your profile to see your radar</p>
-              <Link to="/profile" className="text-xs text-navy-600 mt-2 hover:underline">Add skills →</Link>
+              <Link to="/profile" className="text-xs text-navy-600 mt-2 hover:underline dark:text-navy-300">Add skills →</Link>
             </div>
           )}
         </div>
@@ -136,7 +136,7 @@ export default function Dashboard() {
               <XAxis dataKey="day" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 11 }} axisLine={false} tickLine={false} domain={[50, 100]} />
               <Tooltip contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '8px', fontSize: '12px' }} />
-              <Line type="monotone" dataKey="score" stroke="#00C9A7" strokeWidth={2.5} dot={{ r: 4, fill: '#00C9A7' }} />
+              <Line type="monotone" dataKey="score" stroke="#14A89B" strokeWidth={2.5} dot={{ r: 4, fill: '#14A89B' }} />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -152,7 +152,7 @@ export default function Dashboard() {
               <div>
                 <div className="flex justify-between mb-1.5">
                   <span className="text-sm font-medium text-surface-700 dark:text-surface-300 truncate mr-2">{stats.targetRole}</span>
-                  <span className="text-sm text-teal-600 font-medium shrink-0">{stats.roadmapProgress}%</span>
+                  <span className="text-sm text-teal-600 font-medium shrink-0 dark:text-teal-300">{stats.roadmapProgress}%</span>
                 </div>
                 <div className="progress-bar"><div className="progress-fill" style={{ width: `${stats.roadmapProgress}%` }} /></div>
               </div>
@@ -201,7 +201,7 @@ export default function Dashboard() {
             {stats.recentAssessments.map((a) => (
               <div key={a._id} className="flex items-center gap-4">
                 <div className="w-9 h-9 rounded-lg bg-navy-50 dark:bg-navy-900/30 flex items-center justify-center shrink-0">
-                  <Brain size={16} className="text-navy-600" />
+                  <Brain size={16} className="text-navy-600 dark:text-navy-300" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-surface-700 dark:text-surface-300 truncate">{a.domain}</p>

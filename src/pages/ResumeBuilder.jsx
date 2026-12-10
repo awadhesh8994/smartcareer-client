@@ -251,7 +251,7 @@ export default function ResumeBuilder() {
         ))}
 
         {/* Create new card */}
-        <button onClick={newResume} className="card p-5 border-dashed border-2 border-surface-300 dark:border-surface-600 hover:border-navy-400 transition-all flex flex-col items-center justify-center gap-3 min-h-36 text-surface-400 hover:text-navy-600">
+        <button onClick={newResume} className="card p-5 border-dashed border-2 border-surface-300 dark:border-surface-600 hover:border-navy-400 transition-all flex flex-col items-center justify-center gap-3 min-h-36 text-surface-400 hover:text-navy-600 dark:text-navy-300">
           <Plus size={24} />
           <span className="text-sm font-medium">Create new resume</span>
           <span className="text-xs">Pre-filled from your profile</span>
@@ -426,7 +426,7 @@ export default function ResumeBuilder() {
                         </button>
                       </div>
                     ))}
-                    <button type="button" onClick={() => { const arr = [...form.experience]; arr[i].bullets = [...(arr[i].bullets || []), '']; updateField('experience', arr) }} className="text-xs text-navy-600 hover:underline mt-1">
+                    <button type="button" onClick={() => { const arr = [...form.experience]; arr[i].bullets = [...(arr[i].bullets || []), '']; updateField('experience', arr) }} className="text-xs text-navy-600 hover:underline mt-1 dark:text-navy-300">
                       + Add bullet point
                     </button>
                   </div>
@@ -435,7 +435,7 @@ export default function ResumeBuilder() {
               <button
                 type="button"
                 onClick={() => updateField('experience', [...(form.experience || []), { role: '', company: '', location: '', startDate: '', endDate: '', isCurrently: false, bullets: [''], type: 'full-time' }])}
-                className="w-full border-2 border-dashed border-surface-300 dark:border-surface-600 rounded-xl py-3 text-sm text-surface-400 hover:border-navy-400 hover:text-navy-600 transition-all flex items-center justify-center gap-2"
+                className="w-full border-2 border-dashed border-surface-300 dark:border-surface-600 rounded-xl py-3 text-sm text-surface-400 hover:border-navy-400 hover:text-navy-600 transition-all flex items-center justify-center gap-2 dark:text-navy-300"
               >
                 <Plus size={15} /> Add work experience
               </button>
@@ -485,7 +485,7 @@ export default function ResumeBuilder() {
               <button
                 type="button"
                 onClick={() => updateField('education', [...(form.education || []), { institution: '', degree: '', fieldOfStudy: '', startYear: '', endYear: '', cgpa: '' }])}
-                className="w-full border-2 border-dashed border-surface-300 dark:border-surface-600 rounded-xl py-3 text-sm text-surface-400 hover:border-navy-400 hover:text-navy-600 transition-all flex items-center justify-center gap-2"
+                className="w-full border-2 border-dashed border-surface-300 dark:border-surface-600 rounded-xl py-3 text-sm text-surface-400 hover:border-navy-400 hover:text-navy-600 transition-all flex items-center justify-center gap-2 dark:text-navy-300"
               >
                 <Plus size={15} /> Add education
               </button>
@@ -549,7 +549,7 @@ export default function ResumeBuilder() {
               <button
                 type="button"
                 onClick={() => updateField('projects', [...(form.projects || []), { name: '', description: '', techStack: [], liveLink: '', githubLink: '' }])}
-                className="w-full border-2 border-dashed border-surface-300 dark:border-surface-600 rounded-xl py-3 text-sm text-surface-400 hover:border-navy-400 hover:text-navy-600 transition-all flex items-center justify-center gap-2"
+                className="w-full border-2 border-dashed border-surface-300 dark:border-surface-600 rounded-xl py-3 text-sm text-surface-400 hover:border-navy-400 hover:text-navy-600 transition-all flex items-center justify-center gap-2 dark:text-navy-300"
               >
                 <Plus size={15} /> Add project
               </button>
@@ -581,7 +581,7 @@ export default function ResumeBuilder() {
               <button
                 type="button"
                 onClick={() => updateField('certifications', [...(form.certifications || []), { name: '', issuer: '', date: '', credentialUrl: '' }])}
-                className="w-full border-2 border-dashed border-surface-300 dark:border-surface-600 rounded-xl py-3 text-sm text-surface-400 hover:border-navy-400 hover:text-navy-600 transition-all flex items-center justify-center gap-2"
+                className="w-full border-2 border-dashed border-surface-300 dark:border-surface-600 rounded-xl py-3 text-sm text-surface-400 hover:border-navy-400 hover:text-navy-600 transition-all flex items-center justify-center gap-2 dark:text-navy-300"
               >
                 <Plus size={15} /> Add certification
               </button>
@@ -595,7 +595,7 @@ export default function ResumeBuilder() {
               <div className={clsx('p-4 rounded-xl border mb-4', atsResult.score >= 70 ? 'bg-teal-50 dark:bg-teal-900/20 border-teal-200 dark:border-teal-700' : atsResult.score >= 50 ? 'bg-amber-50 dark:bg-amber-900/20 border-amber-200' : 'bg-red-50 dark:bg-red-900/20 border-red-200')}>
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-700 text-surface-900 dark:text-white">ATS Score</span>
-                  <span className={clsx('font-display text-3xl font-800', atsResult.score >= 70 ? 'text-teal-600' : atsResult.score >= 50 ? 'text-amber-500' : 'text-red-500')}>{atsResult.score}<span className="text-sm">/100</span></span>
+                  <span className={clsx('font-display text-3xl font-800', atsResult.score >= 70 ? 'text-teal-600 dark:text-teal-300' : atsResult.score >= 50 ? 'text-amber-500' : 'text-red-500')}>{atsResult.score}<span className="text-sm">/100</span></span>
                 </div>
                 <div className="progress-bar mb-3 h-2">
                   <div className={clsx('h-full rounded-full transition-all', atsResult.score >= 70 ? 'bg-teal-500' : atsResult.score >= 50 ? 'bg-amber-400' : 'bg-red-400')} style={{ width: `${atsResult.score}%` }} />
@@ -634,7 +634,7 @@ export default function ResumeBuilder() {
                 {improved.improved?.map((v, i) => (
                   <div key={i} onClick={() => { navigator.clipboard.writeText(v); toast.success('Copied to clipboard!') }}
                     className="p-3 rounded-xl bg-teal-50 dark:bg-teal-900/20 border border-teal-200 dark:border-teal-700/50 text-sm text-surface-700 dark:text-surface-300 cursor-pointer hover:shadow-card transition-all">
-                    <span className="text-teal-600 font-600 mr-2">{i + 1}.</span>{v}
+                    <span className="text-teal-600 font-600 mr-2 dark:text-teal-300">{i + 1}.</span>{v}
                   </div>
                 ))}
                 {improved.tips && <p className="text-xs text-surface-400 mt-2 italic">💡 {improved.tips}</p>}

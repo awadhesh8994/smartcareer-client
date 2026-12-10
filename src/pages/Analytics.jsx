@@ -52,9 +52,9 @@ export default function Analytics() {
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { l:'Profile score',  v:`${stats?.profileScore||0}%`,     icon:Target,   c:'text-navy-600' },
-          { l:'Avg score',      v:`${stats?.avgScore||0}%`,          icon:TrendingUp,c:'text-teal-600' },
-          { l:'Assessments',    v:stats?.totalAssessments||0,        icon:BarChart2,c:'text-violet-600' },
+          { l:'Profile score',  v:`${stats?.profileScore||0}%`,     icon:Target,   c:'text-navy-600 dark:text-navy-300' },
+          { l:'Avg score',      v:`${stats?.avgScore||0}%`,          icon:TrendingUp,c:'text-teal-600 dark:text-teal-300' },
+          { l:'Assessments',    v:stats?.totalAssessments||0,        icon:BarChart2,c:'text-violet-600 dark:text-violet-300' },
           { l:'Roadmap',        v:`${stats?.roadmapProgress||0}%`,   icon:Award,    c:'text-amber-500' },
         ].map(({l,v,icon:Icon,c}) => (
           <div key={l} className="card p-4">
@@ -76,7 +76,7 @@ export default function Analytics() {
                 <YAxis hide domain={[0,100]}/>
                 <Tooltip contentStyle={{fontSize:12,borderRadius:8,border:'0.5px solid #E2E8F0'}}/>
                 <Bar dataKey="score" radius={[6,6,0,0]}>
-                  {chartData.map((_,i) => <Cell key={i} fill={['#0F4C81','#00C9A7','#7C3AED','#F59E0B','#10B981','#EF4444'][i%6]}/>)}
+                  {chartData.map((_,i) => <Cell key={i} fill={['#3C71E6','#14A89B','#7C3AED','#F59E0B','#10B981','#EF4444'][i%6]}/>)}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
@@ -87,7 +87,7 @@ export default function Analytics() {
               <RadarChart data={chartData}>
                 <PolarGrid stroke="#E2E8F0"/>
                 <PolarAngleAxis dataKey="domain" tick={{fontSize:11,fill:'#64748B'}}/>
-                <Radar dataKey="score" stroke="#0F4C81" fill="#0F4C81" fillOpacity={0.2} strokeWidth={2}/>
+                <Radar dataKey="score" stroke="#3C71E6" fill="#3C71E6" fillOpacity={0.2} strokeWidth={2}/>
               </RadarChart>
             </ResponsiveContainer>
           </div>

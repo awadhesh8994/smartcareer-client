@@ -55,7 +55,7 @@ export const resumeService = {
   delete:       (id)    => api.delete(`/resumes/${id}`),
   checkATS:     (id, jobDescription) => api.post(`/resumes/${id}/ats-score`, { jobDescription }),
   improveBullet:(bullet, role) => api.post('/resumes/improve-bullet', { bullet, role }),
-  exportPdf:    (id, pdfUrl) => api.get(`/resumes/${id}/export-pdf`, { pdfUrl }),
+  exportPdf:    (id)         => api.get(`/resumes/${id}/export-pdf`),
   uploadParse:  (formData) => api.post('/resumes/upload-parse', formData, { headers: { 'Content-Type': 'multipart/form-data' } }),
 }
 
@@ -78,6 +78,8 @@ export const networkService = {
   replyToPost:       (id, content) => api.post(`/network/forum/${id}/reply`, { content }),
   likePost:          (id)      => api.post(`/network/forum/${id}/like`),
   getLeaderboard:    ()        => api.get('/network/leaderboard'),
+  getMyRequests:     ()        => api.get('/network/requests'),
+  cancelRequest:     (id)      => api.delete(`/network/mentor-request/${id}`),
 }
 
 // ── Notification Service ──────────────────────────────────────────
@@ -99,6 +101,14 @@ export const adminService = {
   deleteQuestion: (id)     => api.delete(`/admin/questions/${id}`),
   getForumPosts:  ()       => api.get('/admin/forum'),
   deleteForumPost:(id)     => api.delete(`/admin/forum/${id}`),
+  getContacts:    (params) => api.get('/admin/contacts', { params }),
+  updateContact:  (id, status) => api.patch(`/admin/contacts/${id}`, { status }),
+  deleteContact:  (id)     => api.delete(`/admin/contacts/${id}`),
+}
+
+// ── Contact Service (public) ──────────────────────────────────────
+export const contactService = {
+  send: (data) => api.post('/contact', data),
 }
 
 // ── Jobs Service ──────────────────────────────────────────────────

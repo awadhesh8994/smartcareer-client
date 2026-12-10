@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
-import { Users, BarChart3, Shield, Trash2, CheckCircle2, XCircle, Clock, Building2 } from 'lucide-react'
+import { Users, BarChart3, Shield, Trash2, CheckCircle2, XCircle, Clock, Building2, Mail } from 'lucide-react'
+import { timeAgo } from '@utils/routes'
 import api from '@services/axiosInstance'
 import toast from 'react-hot-toast'
 import clsx from 'clsx'
@@ -9,6 +10,8 @@ export default function Admin() {
   const [stats, setStats]         = useState(null)
   const [users, setUsers]         = useState([])
   const [pending, setPending]     = useState([])
+  const [messages, setMessages]   = useState([])
+  const [unread, setUnread]       = useState(0)
   const [loading, setLoading]     = useState(true)
 
   useEffect(() => { loadAll() }, [])
@@ -16,15 +19,18 @@ export default function Admin() {
   const loadAll = async () => {
     setLoading(true)
     try {
-      const [s, u, p] = await Promise.all([
+      const [s, u, p, m] = await Promise.all([
         api.get('/admin/stats'),
-        api.get('/admin/users'),
+        api.get('/admin/users?limit=100'),
         api.get('/admin/recruiters/pending'),
+        api.get('/admin/contacts').catch(() => ({ data: { data: [], unread: 0 } })),
       ])
       setStats(s.data.data)
       setUsers(u.data.data)
       setPending(p.data.data)
-    } catch {}
+      setMessages(m.data.data)
+      setUnread(m.data.unread || 0)
+    } catch { toast.error('Could not load admin data') }
     finally { setLoading(false) }
   }
 
@@ -34,7 +40,7 @@ export default function Admin() {
       await api.delete(`/admin/users/${id}`)
       setUsers(p => p.filter(u => u._id !== id))
       toast.success('User deleted')
-    } catch { toast.error('Failed') }
+    } catch (e) { toast.error(e.response?.data?.message || 'Failed to delete user') }
   }
 
   const updateRole = async (id, role) => {
@@ -42,7 +48,7 @@ export default function Admin() {
       await api.patch(`/admin/users/${id}/role`, { role })
       setUsers(p => p.map(u => u._id === id ? { ...u, role } : u))
       toast.success('Role updated')
-    } catch { toast.error('Failed') }
+    } catch (e) { toast.error(e.response?.data?.message || 'Failed to update role') }
   }
 
   const approveRecruiter = async (id) => {
@@ -62,6 +68,23 @@ export default function Admin() {
       toast.success('Recruiter rejected')
       loadAll()
     } catch { toast.error('Failed') }
+  }
+
+  const setMessageStatus = async (id, status) => {
+    try {
+      await api.patch(`/admin/contacts/${id}`, { status })
+      setMessages(m => m.map(x => x._id === id ? { ...x, status } : x))
+      setUnread(messages.filter(x => (x._id === id ? status : x.status) === 'new').length)
+    } catch { toast.error('Failed to update message') }
+  }
+  const deleteMessage = async (id) => {
+    if (!confirm('Delete this message permanently?')) return
+    try {
+      await api.delete(`/admin/contacts/${id}`)
+      const next = messages.filter(x => x._id !== id)
+      setMessages(next); setUnread(next.filter(x => x.status === 'new').length)
+      toast.success('Message deleted')
+    } catch { toast.error('Failed to delete message') }
   }
 
   if (loading) return <div className="flex items-center justify-center h-64"><div className="w-8 h-8 border-2 border-navy-600 border-t-transparent rounded-full animate-spin" /></div>
@@ -86,6 +109,7 @@ export default function Admin() {
           ['stats',     'Platform Stats',      BarChart3],
           ['pending',   `Pending Recruiters ${pending.length > 0 ? `(${pending.length})` : ''}`, Clock],
           ['users',     'All Users',           Users],
+          ['messages',  `Messages ${unread > 0 ? `(${unread})` : ''}`, Mail],
         ].map(([t, l, Icon]) => (
           <button key={t} onClick={() => setTab(t)} className={clsx(
             'flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-all',
@@ -101,9 +125,9 @@ export default function Admin() {
       {tab === 'stats' && stats && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { label: 'Total users',          value: stats.totalUsers,          color: 'text-navy-600' },
-            { label: 'Assessments done',     value: stats.totalAssessments,    color: 'text-violet-600' },
-            { label: 'Roadmaps created',     value: stats.totalRoadmaps,       color: 'text-teal-600' },
+            { label: 'Total users',          value: stats.totalUsers,          color: 'text-navy-600 dark:text-navy-300' },
+            { label: 'Assessments done',     value: stats.totalAssessments,    color: 'text-violet-600 dark:text-violet-300' },
+            { label: 'Roadmaps created',     value: stats.totalRoadmaps,       color: 'text-teal-600 dark:text-teal-300' },
             { label: 'Forum posts',          value: stats.totalForumPosts,     color: 'text-amber-600' },
             { label: 'New users (7d)',        value: stats.newUsersThisWeek,    color: 'text-green-600' },
             { label: 'Pending recruiters',   value: stats.pendingRecruiters,   color: 'text-amber-600' },
@@ -158,10 +182,42 @@ export default function Admin() {
         </div>
       )}
 
+      {/* Contact messages */}
+      {tab === 'messages' && (
+        <div className="space-y-3">
+          {messages.length === 0 && (
+            <div className="card p-12 text-center">
+              <Mail size={34} className="mx-auto text-surface-300 mb-3" />
+              <p className="text-sm text-surface-500">No messages yet. Submissions from the Contact page appear here.</p>
+            </div>
+          )}
+          {messages.map(m => (
+            <div key={m._id} className={clsx('card p-5', m.status === 'new' && 'border-navy-300 dark:border-navy-600')}>
+              <div className="flex flex-wrap items-start justify-between gap-3 mb-2">
+                <div className="min-w-0">
+                  <p className="text-sm font-600 text-surface-900 dark:text-white">{m.subject}</p>
+                  <p className="text-xs text-surface-500">
+                    {m.name} · <a href={`mailto:${m.email}`} className="text-navy-600 dark:text-navy-300 hover:underline">{m.email}</a> · {timeAgo(m.createdAt)}
+                  </p>
+                </div>
+                <span className={clsx('text-xs capitalize', m.status === 'new' ? 'badge-warning' : m.status === 'resolved' ? 'badge-success' : 'badge-primary')}>{m.status}</span>
+              </div>
+              <p className="text-sm text-surface-600 dark:text-surface-300 whitespace-pre-wrap leading-relaxed">{m.message}</p>
+              <div className="flex flex-wrap gap-2 mt-4">
+                <a href={`mailto:${m.email}?subject=Re: ${encodeURIComponent(m.subject)}`} onClick={() => m.status === 'new' && setMessageStatus(m._id, 'read')} className="btn-outline text-xs py-1.5">Reply by email</a>
+                {m.status !== 'resolved' && <button onClick={() => setMessageStatus(m._id, 'resolved')} className="btn-outline text-xs py-1.5"><CheckCircle2 size={12} /> Mark resolved</button>}
+                {m.status === 'new' && <button onClick={() => setMessageStatus(m._id, 'read')} className="btn-ghost text-xs py-1.5">Mark read</button>}
+                <button onClick={() => deleteMessage(m._id)} className="btn-ghost text-xs py-1.5 text-red-600 dark:text-red-400 ml-auto"><Trash2 size={12} /> Delete</button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
       {/* All users */}
       {tab === 'users' && (
-        <div className="card overflow-hidden">
-          <table className="w-full text-sm">
+        <div className="card overflow-x-auto">
+          <table className="w-full text-sm min-w-[640px]">
             <thead>
               <tr className="border-b border-surface-100 dark:border-surface-700 bg-surface-50 dark:bg-surface-800">
                 <th className="text-left px-4 py-3 text-xs font-600 text-surface-500">User</th>
@@ -182,7 +238,7 @@ export default function Admin() {
                       <div>
                         <p className="font-medium text-surface-800 dark:text-surface-200">{u.name}</p>
                         <p className="text-xs text-surface-400">{u.email}</p>
-                        {u.companyName && <p className="text-xs text-teal-600">{u.companyName}</p>}
+                        {u.companyName && <p className="text-xs text-teal-600 dark:text-teal-300">{u.companyName}</p>}
                       </div>
                     </div>
                   </td>

@@ -17,11 +17,11 @@ const STATUSES = ['saved','applied','shortlisted','interview','rejected','offere
 
 function JobCard({ job, onSave, onApply, applicationStatus }) {
   const score = job.fitScore
-  const scoreColor = score >= 75 ? 'text-teal-600' : score >= 50 ? 'text-amber-500' : 'text-surface-400'
+  const scoreColor = score >= 75 ? 'text-teal-600 dark:text-teal-300' : score >= 50 ? 'text-amber-500' : 'text-surface-400'
   return (
     <div className="card p-5 hover:shadow-lifted hover:-translate-y-0.5 transition-all duration-200">
       <div className="flex items-start gap-3 mb-3">
-        <div className="w-10 h-10 rounded-xl bg-navy-50 dark:bg-navy-900/30 flex items-center justify-center text-navy-600 font-display font-700 text-base shrink-0">
+        <div className="w-10 h-10 rounded-xl bg-navy-50 dark:bg-navy-900/30 flex items-center justify-center text-navy-600 font-display font-700 text-base shrink-0 dark:text-navy-300">
           {job.company?.charAt(0) || 'C'}
         </div>
         <div className="flex-1 min-w-0">
@@ -236,14 +236,14 @@ export default function Jobs() {
                 <div className="space-y-3">
                   {filteredApps.map(app => (
                     <div key={app._id} className="card p-4 flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-xl bg-navy-50 dark:bg-navy-900/30 flex items-center justify-center text-navy-600 font-700 shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-navy-50 dark:bg-navy-900/30 flex items-center justify-center text-navy-600 font-700 shrink-0 dark:text-navy-300">
                         {app.jobId?.company?.charAt(0) || 'C'}
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="font-medium text-sm text-surface-800 dark:text-surface-200 truncate">{app.jobId?.title || 'Unknown Job'}</p>
                         <p className="text-xs text-surface-500">{app.jobId?.company} · {app.jobId?.location}</p>
                       </div>
-                      {app.fitScore > 0 && <span className="text-sm font-700 text-teal-600 shrink-0">{app.fitScore}%</span>}
+                      {app.fitScore > 0 && <span className="text-sm font-700 text-teal-600 shrink-0 dark:text-teal-300">{app.fitScore}%</span>}
                       <select
                         value={app.status}
                         onChange={e => updateStatus(app._id, e.target.value)}

@@ -239,11 +239,11 @@ export default function LandingPage() {
                 <div className="absolute -top-6 -left-6 animate-float" style={{ animationDelay: '0s' }}>
                   <div className="card px-4 py-3 shadow-lifted flex items-center gap-3 whitespace-nowrap">
                     <div className="w-8 h-8 rounded-lg bg-teal-50 dark:bg-teal-900/30 flex items-center justify-center">
-                      <Map size={16} className="text-teal-600" />
+                      <Map size={16} className="text-teal-600 dark:text-teal-300" />
                     </div>
                     <div>
                       <div className="text-xs font-medium text-surface-900 dark:text-white">AI Roadmap</div>
-                      <div className="text-xs text-teal-600 font-600">Generated in seconds</div>
+                      <div className="text-xs text-teal-600 font-600 dark:text-teal-300">Generated in seconds</div>
                     </div>
                   </div>
                 </div>
@@ -251,11 +251,11 @@ export default function LandingPage() {
                 <div className="absolute -bottom-4 -right-4 animate-float" style={{ animationDelay: '2s' }}>
                   <div className="card px-4 py-3 shadow-lifted flex items-center gap-3">
                     <div className="w-8 h-8 rounded-lg bg-violet-50 dark:bg-violet-900/30 flex items-center justify-center">
-                      <Mic size={16} className="text-violet-600" />
+                      <Mic size={16} className="text-violet-600 dark:text-violet-300" />
                     </div>
                     <div>
                       <div className="text-xs font-medium text-surface-900 dark:text-white">Mock Interview</div>
-                      <div className="text-xs text-violet-600 font-600">AI feedback on every answer</div>
+                      <div className="text-xs text-violet-600 font-600 dark:text-violet-300">AI feedback on every answer</div>
                     </div>
                   </div>
                 </div>
@@ -296,9 +296,9 @@ export default function LandingPage() {
                     {/* Feature highlights instead of fake numbers */}
                     <div className="grid grid-cols-3 gap-3">
                       {[
-                        { label: 'Skill Assessment', icon: '🧠', color: 'text-navy-600' },
-                        { label: 'AI Roadmap',       icon: '🗺️', color: 'text-teal-600' },
-                        { label: 'Mock Interview',   icon: '🎤', color: 'text-violet-600' },
+                        { label: 'Skill Assessment', icon: '🧠', color: 'text-navy-600 dark:text-navy-300' },
+                        { label: 'AI Roadmap',       icon: '🗺️', color: 'text-teal-600 dark:text-teal-300' },
+                        { label: 'Mock Interview',   icon: '🎤', color: 'text-violet-600 dark:text-violet-300' },
                       ].map(({ label, icon, color }) => (
                         <div key={label} className="bg-surface-50 dark:bg-surface-800 rounded-lg p-3 text-center">
                           <div className="text-lg mb-1">{icon}</div>
@@ -311,7 +311,7 @@ export default function LandingPage() {
                     <div className="bg-surface-50 dark:bg-surface-800 rounded-xl p-4">
                       <div className="flex items-center justify-between mb-2">
                         <div className="text-xs font-medium text-surface-700 dark:text-surface-300">Your Career Roadmap</div>
-                        <div className="text-xs text-navy-600 font-medium">45%</div>
+                        <div className="text-xs text-navy-600 font-medium dark:text-navy-300">45%</div>
                       </div>
                       <div className="progress-bar">
                         <div className="progress-fill" style={{ width: '45%' }} />

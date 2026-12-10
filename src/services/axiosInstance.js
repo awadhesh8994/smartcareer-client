@@ -28,13 +28,22 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 )
 
-// ── Response interceptor: handle 401 ─────────────────────────────
+// ── Response interceptor: handle expired / invalid sessions ──────
+// 401s from the credential endpoints are normal ("wrong password") and must NOT log the
+// user out or reload the page — the form needs to show the server's message instead.
+const CREDENTIAL_ENDPOINTS = ['/auth/login', '/auth/register', '/auth/forgot-password', '/auth/reset-password']
+
+export const UNAUTHORIZED_EVENT = 'career:unauthorized'
+
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
-      localStorage.removeItem('career-auth')
-      window.location.href = '/login'
+    const url = error.config?.url || ''
+    const isCredentialCall = CREDENTIAL_ENDPOINTS.some((p) => url.includes(p))
+    if (error.response?.status === 401 && !isCredentialCall) {
+      try { localStorage.removeItem('career-auth') } catch {}
+      // App.jsx listens for this, clears the store and routes to /login without a hard reload
+      window.dispatchEvent(new CustomEvent(UNAUTHORIZED_EVENT))
     }
     return Promise.reject(error)
   }
