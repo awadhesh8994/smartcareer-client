@@ -51,13 +51,11 @@ export default function DashboardShell({ sections, tagline, tagColor = 'text-sur
   const sidebar = (
     <div className="flex flex-col h-full overflow-hidden">
       <div className="flex items-center gap-2.5 px-4 py-5 border-b border-surface-200 dark:border-surface-700 shrink-0">
-        <Link to="/" className="w-8 h-8 rounded-lg gradient-brand-bg flex items-center justify-center shrink-0" aria-label="CareerAI home">
-          <LogoMark size={34} />
+        <Link to="/" className="w-30 h-8 flex items-center justify-center shrink-0" aria-label="CareerAI home">
+          <Logo size={28} />
         </Link>
         <div className="min-w-0">
-          <span className="font-display text-base font-700 text-surface-900 dark:text-white">
-            Career<span className="gradient-text">AI</span>
-          </span>
+          
           {tagline && <p className={clsx('text-2xs font-600', tagColor)}>{tagline}</p>}
         </div>
       </div>
