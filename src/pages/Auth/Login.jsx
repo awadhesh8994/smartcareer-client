@@ -5,6 +5,7 @@ import { useAuthStore } from '@store/authStore'
 import { GOOGLE_AUTH_URL } from '@services/axiosInstance'
 import toast from 'react-hot-toast'
 import clsx from 'clsx'
+import Logo from '@components/common/Logo'
 
 // Role-based redirect after login
 const getRoleRedirect = (role) => {
@@ -72,10 +73,9 @@ export default function Login() {
         </div>
         <div className="relative">
           <Link to="/" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
-              <Sparkles size={18} className="text-white" />
+            <div className="w-30 h-9  flex items-center justify-center">
+              <Logo size={38} tone="light" wordmark="white" />
             </div>
-            <span className="font-display text-xl font-700 text-white">CareerAI</span>
           </Link>
         </div>
         <div className="relative space-y-6">
@@ -103,10 +103,9 @@ export default function Login() {
       <div className="flex-1 flex items-center justify-center p-6 bg-surface-50 dark:bg-surface-900">
         <div className="w-full max-w-md">
           <div className="lg:hidden flex items-center gap-2 mb-8">
-            <div className="w-8 h-8 rounded-lg gradient-brand-bg flex items-center justify-center">
-              <Sparkles size={15} className="text-white" />
+            <div className="w-8 h-8  flex items-center justify-center">
+              <Logo size={32} />
             </div>
-            <span className="font-display text-lg font-700 gradient-text">CareerAI</span>
           </div>
 
           <div className="mb-8">

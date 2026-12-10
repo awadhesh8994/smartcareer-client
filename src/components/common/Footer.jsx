@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Logo from './Logo'
 import { Sparkles, Github, Linkedin, Twitter, Mail } from 'lucide-react'
 
 // Every link here points to a page that exists. Pages behind login redirect to /login first.
@@ -65,8 +66,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 lg:grid-cols-6 gap-10 lg:gap-12">
           <div className="col-span-2">
             <Link to="/" className="flex items-center gap-2.5 mb-4">
-              <div className="w-9 h-9 rounded-xl gradient-brand-bg flex items-center justify-center"><Sparkles size={18} className="text-white" /></div>
-              <span className="font-display text-xl font-700 text-white">Career<span className="gradient-text">AI</span></span>
+              <div className="w-30 h-9  flex items-center justify-center"><Logo size={38} wordmark="onDark" /></div>
             </Link>
             <p className="text-sm text-surface-400 leading-relaxed mb-6 max-w-xs">
               AI-driven career guidance for students and professionals — from skill discovery to your next big opportunity.

@@ -6,6 +6,7 @@ import { useThemeStore } from '@store/index'
 import NotificationBell from './NotificationBell'
 import GlobalSearch from './GlobalSearch'
 import clsx from 'clsx'
+import Logo from './Logo'
 
 const BADGE_COLORS = {
   AI:  'bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300',
@@ -51,7 +52,7 @@ export default function DashboardShell({ sections, tagline, tagColor = 'text-sur
     <div className="flex flex-col h-full overflow-hidden">
       <div className="flex items-center gap-2.5 px-4 py-5 border-b border-surface-200 dark:border-surface-700 shrink-0">
         <Link to="/" className="w-8 h-8 rounded-lg gradient-brand-bg flex items-center justify-center shrink-0" aria-label="CareerAI home">
-          <Sparkles size={15} className="text-white" />
+          <LogoMark size={34} />
         </Link>
         <div className="min-w-0">
           <span className="font-display text-base font-700 text-surface-900 dark:text-white">

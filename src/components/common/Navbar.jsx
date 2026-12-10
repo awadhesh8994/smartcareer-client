@@ -5,6 +5,7 @@ import { useThemeStore } from '@store/index'
 import { useAuthStore } from '@store/authStore'
 import { getHomeRoute } from '@utils/routes'
 import clsx from 'clsx'
+import Logo from './Logo'
 
 // Section anchors live on the landing page ("/#id") and work from any page; the rest are real routes.
 const NAV_LINKS = [
@@ -54,14 +55,17 @@ export default function Navbar() {
       )}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center h-16 gap-6">
-            <Link to="/" className="flex items-center gap-2.5 shrink-0 group" aria-label="CareerAI home">
-              <div className="w-8 h-8 rounded-lg gradient-brand-bg flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-                <Sparkles size={16} className="text-white" />
-              </div>
-              <span className="font-display text-lg font-700 text-surface-900 dark:text-white tracking-tight">
-                Career<span className="gradient-text">AI</span>
-              </span>
-            </Link>
+            
+<Link
+  to="/"
+  className="flex items-center justify-center shrink-0"
+  aria-label="CareerAI home"
+>
+  <div className="flex items-center justify-center shrink-0">
+    <Logo size={38} />
+  </div>
+</Link>
+
 
             <nav className="hidden md:flex items-center gap-0.5" aria-label="Primary">
               {NAV_LINKS.map(({ label, to }) => <NavItem key={label} to={to}>{label}</NavItem>)}

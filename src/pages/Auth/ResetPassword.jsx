@@ -4,6 +4,7 @@ import { ArrowLeft, Eye, EyeOff, Lock, Sparkles } from 'lucide-react'
 import { authService } from '@services/index'
 import toast from 'react-hot-toast'
 import clsx from 'clsx'
+import Logo from '@components/common/Logo'
 
 const getStrength = (value) => {
   let score = 0
@@ -68,10 +69,9 @@ export default function ResetPassword() {
     <div className="min-h-screen flex items-center justify-center bg-surface-50 dark:bg-surface-900 px-4 py-8">
       <div className="w-full max-w-md">
         <div className="flex items-center gap-2 mb-8 justify-center">
-          <div className="w-9 h-9 rounded-xl gradient-brand-bg flex items-center justify-center">
-            <Sparkles size={17} className="text-white" />
+          <div className="w-9 h-9  flex items-center justify-center">
+            <Logo size={36} />
           </div>
-          <span className="font-display text-xl font-700 gradient-text">CareerAI</span>
         </div>
 
         <div className="card p-8">

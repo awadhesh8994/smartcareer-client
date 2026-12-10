@@ -5,6 +5,7 @@ import { useAuthStore } from '@store/authStore'
 import api from '@services/axiosInstance'
 import toast from 'react-hot-toast'
 import clsx from 'clsx'
+import Logo from '@components/common/Logo'
 
 // ── Data ──────────────────────────────────────────────────────────
 const USER_TYPES = [
@@ -120,10 +121,9 @@ export default function Onboarding() {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-2 mb-4">
-            <div className="w-10 h-10 rounded-xl gradient-brand-bg flex items-center justify-center">
-              <Sparkles size={20} className="text-white" />
+            <div className="w-10 h-10  flex items-center justify-center">
+              <Logo size={40} />
             </div>
-            <span className="font-display text-xl font-700 gradient-text">CareerAI</span>
           </div>
           <h1 className="font-display text-2xl font-700 text-surface-900 dark:text-white mb-2">
             Let's personalise your experience
@@ -305,7 +305,7 @@ export default function Onboarding() {
             >
               {saving
                 ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                : <Sparkles size={16} />
+                : <Logo size={40} />
               }
               Launch my CareerAI
             </button>

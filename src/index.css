@@ -96,6 +96,10 @@ h1, h2, h3 { font-family: 'Syne', system-ui, sans-serif; }
 /* ── Components ──────────────────────────────────────────────────── */
 @layer components {
 
+  .gradient-text-light {
+  @apply bg-gradient-to-r from-navy-300 to-teal-300 bg-clip-text text-transparent;
+}
+
   /* Cards */
   .card {
     @apply bg-white dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-xl shadow-card;
